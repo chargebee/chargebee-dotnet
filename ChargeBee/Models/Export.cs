@@ -163,6 +163,22 @@ namespace ChargeBee.Models
             request.SetTelemetryOperation("itemPrices");
             return request;
         }
+        public static FeaturesRequest Features()
+        {
+            string url = ApiUtil.BuildUrl("exports", "features");
+            var request = new FeaturesRequest(url, HttpMethod.POST, true);
+            request.SetTelemetryResource("export");
+            request.SetTelemetryOperation("features");
+            return request;
+        }
+        public static EntitlementsRequest Entitlements()
+        {
+            string url = ApiUtil.BuildUrl("exports", "entitlements");
+            var request = new EntitlementsRequest(url, HttpMethod.POST, true);
+            request.SetTelemetryResource("export");
+            request.SetTelemetryOperation("entitlements");
+            return request;
+        }
         public static AttachedItemsRequest AttachedItems()
         {
             string url = ApiUtil.BuildUrl("exports", "attached_items");
@@ -1526,6 +1542,54 @@ namespace ChargeBee.Models
             public EnumFilter<ChargeBee.Models.Enums.ChannelEnum, ItemPricesRequest> ItemPriceChannel() 
             {
                 return new EnumFilter<ChargeBee.Models.Enums.ChannelEnum, ItemPricesRequest>("item_price[channel]", this);        
+            }
+        }
+        public class FeaturesRequest : EntityRequest<FeaturesRequest> 
+        {
+            public FeaturesRequest(string url, HttpMethod method, bool supportsFilter=false) 
+                    : base(url, method, supportsFilter)
+            {
+            }
+
+            public StringFilter<FeaturesRequest> FeatureName() 
+            {
+                return new StringFilter<FeaturesRequest>("feature[name]", this).SupportsMultiOperators(true);        
+            }
+            public StringFilter<FeaturesRequest> FeatureId() 
+            {
+                return new StringFilter<FeaturesRequest>("feature[id]", this).SupportsMultiOperators(true);        
+            }
+            public EnumFilter<Feature.StatusEnum, FeaturesRequest> FeatureStatus() 
+            {
+                return new EnumFilter<Feature.StatusEnum, FeaturesRequest>("feature[status]", this);        
+            }
+            public EnumFilter<Feature.TypeEnum, FeaturesRequest> FeatureType() 
+            {
+                return new EnumFilter<Feature.TypeEnum, FeaturesRequest>("feature[type]", this);        
+            }
+            public BooleanFilter<FeaturesRequest> FeatureMetered() 
+            {
+                return new BooleanFilter<FeaturesRequest>("feature[metered]", this);        
+            }
+        }
+        public class EntitlementsRequest : EntityRequest<EntitlementsRequest> 
+        {
+            public EntitlementsRequest(string url, HttpMethod method, bool supportsFilter=false) 
+                    : base(url, method, supportsFilter)
+            {
+            }
+
+            public StringFilter<EntitlementsRequest> EntitlementFeatureId() 
+            {
+                return new StringFilter<EntitlementsRequest>("entitlement[feature_id]", this).SupportsMultiOperators(true);        
+            }
+            public EnumFilter<Entitlement.EntityTypeEnum, EntitlementsRequest> EntitlementEntityType() 
+            {
+                return new EnumFilter<Entitlement.EntityTypeEnum, EntitlementsRequest>("entitlement[entity_type]", this).SupportsMultiOperators(true);        
+            }
+            public StringFilter<EntitlementsRequest> EntitlementEntityId() 
+            {
+                return new StringFilter<EntitlementsRequest>("entitlement[entity_id]", this).SupportsMultiOperators(true);        
             }
         }
         public class AttachedItemsRequest : EntityRequest<AttachedItemsRequest> 

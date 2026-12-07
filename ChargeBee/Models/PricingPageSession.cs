@@ -97,11 +97,6 @@ namespace ChargeBee.Models
                 m_params.AddOpt("business_entity_id", businessEntityId);
                 return this;
             }
-            public CreateForNewSubscriptionRequest BrandId(string brandId) 
-            {
-                m_params.AddOpt("brand_id", brandId);
-                return this;
-            }
             public CreateForNewSubscriptionRequest AutoSelectLocalCurrency(bool autoSelectLocalCurrency) 
             {
                 m_params.AddOpt("auto_select_local_currency", autoSelectLocalCurrency);
@@ -110,6 +105,11 @@ namespace ChargeBee.Models
             public CreateForNewSubscriptionRequest Custom(JToken custom) 
             {
                 m_params.AddOpt("custom", custom);
+                return this;
+            }
+            public CreateForNewSubscriptionRequest Locale(string locale) 
+            {
+                m_params.AddOpt("locale", locale);
                 return this;
             }
             public CreateForNewSubscriptionRequest PricingPageId(string pricingPageId) 
@@ -373,6 +373,11 @@ namespace ChargeBee.Models
             public CreateForExistingSubscriptionRequest Custom(JToken custom) 
             {
                 m_params.AddOpt("custom", custom);
+                return this;
+            }
+            public CreateForExistingSubscriptionRequest Locale(string locale) 
+            {
+                m_params.AddOpt("locale", locale);
                 return this;
             }
             public CreateForExistingSubscriptionRequest PricingPageId(string pricingPageId) 

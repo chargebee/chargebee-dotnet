@@ -1150,6 +1150,11 @@ namespace ChargeBee.Models
                 m_params.AddOpt("pass_thru_content", passThruContent);
                 return this;
             }
+            public CheckoutOneTimeForItemsRequest AllowOfflinePaymentMethods(bool allowOfflinePaymentMethods) 
+            {
+                m_params.AddOpt("allow_offline_payment_methods", allowOfflinePaymentMethods);
+                return this;
+            }
             public CheckoutOneTimeForItemsRequest CustomerId(string customerId) 
             {
                 m_params.AddOpt("customer[id]", customerId);
@@ -2112,7 +2117,7 @@ namespace ChargeBee.Models
                 m_params.AddOpt("allowed_billing_frequencies[period][" + index + "]", allowedBillingFrequencyPeriod);
                 return this;
             }
-            public CheckoutNewForItemsRequest AllowedBillingFrequencyPeriodUnit(int index, ChargeBee.Models.Enums.PeriodUnitEnum allowedBillingFrequencyPeriodUnit) 
+            public CheckoutNewForItemsRequest AllowedBillingFrequencyPeriodUnit(int index, HostedPage.PeriodUnitEnum allowedBillingFrequencyPeriodUnit) 
             {
                 m_params.AddOpt("allowed_billing_frequencies[period_unit][" + index + "]", allowedBillingFrequencyPeriodUnit);
                 return this;
@@ -2784,7 +2789,7 @@ namespace ChargeBee.Models
                 m_params.AddOpt("allowed_billing_frequencies[period][" + index + "]", allowedBillingFrequencyPeriod);
                 return this;
             }
-            public CheckoutExistingForItemsRequest AllowedBillingFrequencyPeriodUnit(int index, ChargeBee.Models.Enums.PeriodUnitEnum allowedBillingFrequencyPeriodUnit) 
+            public CheckoutExistingForItemsRequest AllowedBillingFrequencyPeriodUnit(int index, HostedPage.PeriodUnitEnum allowedBillingFrequencyPeriodUnit) 
             {
                 m_params.AddOpt("allowed_billing_frequencies[period_unit][" + index + "]", allowedBillingFrequencyPeriodUnit);
                 return this;
@@ -3217,7 +3222,7 @@ namespace ChargeBee.Models
                 m_params.AddOpt("allowed_billing_frequencies[period][" + index + "]", allowedBillingFrequencyPeriod);
                 return this;
             }
-            public CheckoutGiftForItemsRequest AllowedBillingFrequencyPeriodUnit(int index, ChargeBee.Models.Enums.PeriodUnitEnum allowedBillingFrequencyPeriodUnit) 
+            public CheckoutGiftForItemsRequest AllowedBillingFrequencyPeriodUnit(int index, HostedPage.PeriodUnitEnum allowedBillingFrequencyPeriodUnit) 
             {
                 m_params.AddOpt("allowed_billing_frequencies[period_unit][" + index + "]", allowedBillingFrequencyPeriodUnit);
                 return this;
@@ -3434,6 +3439,21 @@ namespace ChargeBee.Models
             CardError,
             [EnumMember(Value = "server_error")]
             ServerError,
+
+        }
+        public enum PeriodUnitEnum
+        {
+
+            UnKnown, /*Indicates unexpected value for this enum. You can get this when there is a
+            dotnet-client version incompatibility. We suggest you to upgrade to the latest version */
+            [EnumMember(Value = "day")]
+            Day,
+            [EnumMember(Value = "week")]
+            Week,
+            [EnumMember(Value = "month")]
+            Month,
+            [EnumMember(Value = "year")]
+            Year,
 
         }
 

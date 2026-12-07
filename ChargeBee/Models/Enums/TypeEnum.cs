@@ -211,6 +211,24 @@ namespace ChargeBee.Models.Enums
         [EnumMember(Value = "rakuten_pay")]
          RakutenPay,
 
+        [EnumMember(Value = "boolean")]
+         Boolean,
+
+        [EnumMember(Value = "string")]
+         String,
+
+        [EnumMember(Value = "numeric")]
+         Numeric,
+
+        [EnumMember(Value = "timestamp")]
+         Timestamp,
+
+        [EnumMember(Value = "date")]
+         Date,
+
+        [EnumMember(Value = "list")]
+         List,
+
         [EnumMember(Value = "free_trial")]
          FreeTrial,
 

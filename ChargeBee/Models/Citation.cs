@@ -52,13 +52,17 @@ namespace ChargeBee.Models
         {
             get { return GetValue<string>("param_name", false); }
         }
-        public string AuthorName 
+        public string Content 
         {
-            get { return GetValue<string>("author_name", true); }
+            get { return GetValue<string>("content", true); }
         }
         public ConfidenceLevelEnum? ConfidenceLevel 
         {
             get { return GetEnum<ConfidenceLevelEnum>("confidence_level", false); }
+        }
+        public string AuthorName 
+        {
+            get { return GetValue<string>("author_name", true); }
         }
         public DateTime CreatedAt 
         {

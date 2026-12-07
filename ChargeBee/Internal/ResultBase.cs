@@ -379,6 +379,14 @@ namespace ChargeBee.Internal
         {
             get {  return GetResource<OrganizationDetail>("organization_detail"); }
         }
+        public Preference Preference
+        {
+            get {  return GetResource<Preference>("preference"); }
+        }
+        public PreferenceDefinition PreferenceDefinition
+        {
+            get {  return GetResource<PreferenceDefinition>("preference_definition"); }
+        }
         public Currency Currency
         {
             get {  return GetResource<Currency>("currency"); }
@@ -434,6 +442,10 @@ namespace ChargeBee.Internal
         public RetrySegment RetrySegment
         {
             get {  return GetResource<RetrySegment>("retry_segment"); }
+        }
+        public InvoiceRetryContext InvoiceRetryContext
+        {
+            get {  return GetResource<InvoiceRetryContext>("invoice_retry_context"); }
         }
         public Meter Meter
         {
@@ -523,10 +535,6 @@ namespace ChargeBee.Internal
         {
             get {  return GetResource<Execution>("execution"); }
         }
-        public DraftEstimate DraftEstimate
-        {
-            get {  return GetResource<DraftEstimate>("draft_estimate"); }
-        }
         public UsageSummary UsageSummary
         {
             get {  return GetResource<UsageSummary>("usage_summary"); }
@@ -574,6 +582,18 @@ namespace ChargeBee.Internal
         public EmailAttachment EmailAttachment
         {
             get {  return GetResource<EmailAttachment>("email_attachment"); }
+        }
+        public CreditRate CreditRate
+        {
+            get {  return GetResource<CreditRate>("credit_rate"); }
+        }
+        public CreditRateOverride CreditRateOverride
+        {
+            get {  return GetResource<CreditRateOverride>("credit_rate_override"); }
+        }
+        public SubscriptionCreditRate SubscriptionCreditRate
+        {
+            get {  return GetResource<SubscriptionCreditRate>("subscription_credit_rate"); }
         }
         public LedgerAccountBalance LedgerAccountBalance
         {

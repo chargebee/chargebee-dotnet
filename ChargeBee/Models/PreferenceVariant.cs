@@ -44,17 +44,14 @@ namespace ChargeBee.Models
         #endregion
         
         #region Properties
-        [Obsolete]
         public string Value 
         {
             get { return GetValue<string>("value", true); }
         }
-        [Obsolete]
         public bool? AllowOverrideInInterface 
         {
             get { return GetValue<bool?>("allow_override_in_interface", false); }
         }
-        [Obsolete]
         public bool? AllowOverrideInApi 
         {
             get { return GetValue<bool?>("allow_override_in_api", false); }
