@@ -232,6 +232,9 @@ namespace ChargeBee.Models.Enums
         [EnumMember(Value = "dunning_updated")]
          DunningUpdated,
 
+        [EnumMember(Value = "retry_segment_assigned")]
+         RetrySegmentAssigned,
+
         [EnumMember(Value = "payment_refunded")]
          PaymentRefunded,
 

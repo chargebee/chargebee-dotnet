@@ -815,6 +815,10 @@ namespace ChargeBee.Models
                 get { return GetValue<string>("network_transaction_id", false); }
             }
 
+            public string MastercardTransactionLinkId {
+                get { return GetValue<string>("mastercard_transaction_link_id", false); }
+            }
+
             public string OriginalNetworkTransactionId {
                 get { return GetValue<string>("original_network_transaction_id", false); }
             }

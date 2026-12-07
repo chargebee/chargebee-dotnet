@@ -5992,6 +5992,11 @@ namespace ChargeBee.Models
                 m_params.AddOpt("coupons[apply_till][" + index + "]", couponApplyTill);
                 return this;
             }
+            public ImportForItemsRequest DiscountDescription(int index, string discountDescription) 
+            {
+                m_params.AddOpt("discounts[description][" + index + "]", discountDescription);
+                return this;
+            }
         }
         public class OverrideBillingProfileRequest : EntityRequest<OverrideBillingProfileRequest> 
         {

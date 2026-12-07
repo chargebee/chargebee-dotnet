@@ -275,6 +275,11 @@ namespace ChargeBee.Models
                 m_params.AddOpt("items_to_add[description][" + index + "]", itemsToAddDescription);
                 return this;
             }
+            public CreateForSubscriptionRequest ItemsToAddProrationType(int index, ChargeBee.Models.Enums.ProrationTypeEnum itemsToAddProrationType) 
+            {
+                m_params.AddOpt("items_to_add[proration_type][" + index + "]", itemsToAddProrationType);
+                return this;
+            }
             public CreateForSubscriptionRequest ItemsToUpdateItemPriceId(int index, string itemsToUpdateItemPriceId) 
             {
                 m_params.Add("items_to_update[item_price_id][" + index + "]", itemsToUpdateItemPriceId);
@@ -328,6 +333,11 @@ namespace ChargeBee.Models
             public CreateForSubscriptionRequest ItemsToUpdateDescription(int index, string itemsToUpdateDescription) 
             {
                 m_params.AddOpt("items_to_update[description][" + index + "]", itemsToUpdateDescription);
+                return this;
+            }
+            public CreateForSubscriptionRequest ItemsToUpdateProrationType(int index, ChargeBee.Models.Enums.ProrationTypeEnum itemsToUpdateProrationType) 
+            {
+                m_params.AddOpt("items_to_update[proration_type][" + index + "]", itemsToUpdateProrationType);
                 return this;
             }
             public CreateForSubscriptionRequest ItemTierItemPriceId(int index, string itemTierItemPriceId) 
@@ -428,6 +438,11 @@ namespace ChargeBee.Models
             public CreateForSubscriptionRequest DiscountsToAddItemPriceId(int index, string discountsToAddItemPriceId) 
             {
                 m_params.AddOpt("discounts_to_add[item_price_id][" + index + "]", discountsToAddItemPriceId);
+                return this;
+            }
+            public CreateForSubscriptionRequest DiscountsToAddDescription(int index, string discountsToAddDescription) 
+            {
+                m_params.AddOpt("discounts_to_add[description][" + index + "]", discountsToAddDescription);
                 return this;
             }
         }
@@ -538,6 +553,11 @@ namespace ChargeBee.Models
                 m_params.AddOpt("items_to_add[description][" + index + "]", itemsToAddDescription);
                 return this;
             }
+            public UpdateRequest ItemsToAddProrationType(int index, ChargeBee.Models.Enums.ProrationTypeEnum itemsToAddProrationType) 
+            {
+                m_params.AddOpt("items_to_add[proration_type][" + index + "]", itemsToAddProrationType);
+                return this;
+            }
             public UpdateRequest ItemsToUpdateItemPriceId(int index, string itemsToUpdateItemPriceId) 
             {
                 m_params.Add("items_to_update[item_price_id][" + index + "]", itemsToUpdateItemPriceId);
@@ -591,6 +611,11 @@ namespace ChargeBee.Models
             public UpdateRequest ItemsToUpdateDescription(int index, string itemsToUpdateDescription) 
             {
                 m_params.AddOpt("items_to_update[description][" + index + "]", itemsToUpdateDescription);
+                return this;
+            }
+            public UpdateRequest ItemsToUpdateProrationType(int index, ChargeBee.Models.Enums.ProrationTypeEnum itemsToUpdateProrationType) 
+            {
+                m_params.AddOpt("items_to_update[proration_type][" + index + "]", itemsToUpdateProrationType);
                 return this;
             }
             public UpdateRequest ItemTierItemPriceId(int index, string itemTierItemPriceId) 
@@ -691,6 +716,11 @@ namespace ChargeBee.Models
             public UpdateRequest DiscountsToAddItemPriceId(int index, string discountsToAddItemPriceId) 
             {
                 m_params.AddOpt("discounts_to_add[item_price_id][" + index + "]", discountsToAddItemPriceId);
+                return this;
+            }
+            public UpdateRequest DiscountsToAddDescription(int index, string discountsToAddDescription) 
+            {
+                m_params.AddOpt("discounts_to_add[description][" + index + "]", discountsToAddDescription);
                 return this;
             }
         }
@@ -838,6 +868,10 @@ namespace ChargeBee.Models
                 get { return GetValue<string>("description", false); }
             }
 
+            public ProrationTypeEnum? ProrationType {
+                get { return GetEnum<ProrationTypeEnum>("proration_type", false); }
+            }
+
             public ChargeOnEventEnum? ChargeOnEvent {
                 get { return GetEnum<ChargeOnEventEnum>("charge_on_event", false); }
             }
@@ -930,6 +964,10 @@ namespace ChargeBee.Models
                 get { return GetValue<string>("description", false); }
             }
 
+            public ProrationTypeEnum? ProrationType {
+                get { return GetEnum<ProrationTypeEnum>("proration_type", false); }
+            }
+
             public ChargeOnEventEnum? ChargeOnEvent {
                 get { return GetEnum<ChargeOnEventEnum>("charge_on_event", false); }
             }
@@ -987,6 +1025,10 @@ namespace ChargeBee.Models
 
             public string InvoiceName {
                 get { return GetValue<string>("invoice_name", false); }
+            }
+
+            public string Description {
+                get { return GetValue<string>("description", false); }
             }
 
             public TypeEnum DiscountsToAddType {

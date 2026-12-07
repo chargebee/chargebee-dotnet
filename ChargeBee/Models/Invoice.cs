@@ -611,10 +611,6 @@ namespace ChargeBee.Models
         {
             get { return GetResourceList<InvoiceReferenceTransaction>("reference_transactions"); }
         }
-        public string RetrySegmentId 
-        {
-            get { return GetValue<string>("retry_segment_id", false); }
-        }
         public List<InvoiceDunningAttempt> DunningAttempts 
         {
             get { return GetResourceList<InvoiceDunningAttempt>("dunning_attempts"); }

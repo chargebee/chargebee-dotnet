@@ -60,10 +60,6 @@ namespace ChargeBee.Models
         {
             get { return GetJToken("error_detail", false); }
         }
-        public DateTime? RevisionVersion 
-        {
-            get { return GetDateTime("revision_version", false); }
-        }
         
         #endregion
         

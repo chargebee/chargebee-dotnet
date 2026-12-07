@@ -49,6 +49,14 @@ namespace ChargeBee.Models
             request.SetTelemetryOperation("retrieve");
             return request;
         }
+        public static ListRequest List()
+        {
+            string url = ApiUtil.BuildUrl("retry_segments");
+            var request = new ListRequest(url);
+            request.SetTelemetryResource("retrySegment");
+            request.SetTelemetryOperation("list");
+            return request;
+        }
         #endregion
         
         #region Properties
@@ -60,9 +68,9 @@ namespace ChargeBee.Models
         {
             get { return GetValue<string>("name", false); }
         }
-        public string InvoiceId 
+        public RetryTypeEnum? RetryType 
         {
-            get { return GetValue<string>("invoice_id", false); }
+            get { return GetEnum<RetryTypeEnum>("retry_type", false); }
         }
         public bool Enabled 
         {
@@ -72,13 +80,9 @@ namespace ChargeBee.Models
         {
             get { return GetValue<int?>("priority", false); }
         }
-        public ConditionLogicEnum? ConditionLogic 
+        public JToken Criteria 
         {
-            get { return GetEnum<ConditionLogicEnum>("condition_logic", false); }
-        }
-        public JArray Criteria 
-        {
-            get { return GetJArray("criteria", false); }
+            get { return GetJToken("criteria", false); }
         }
         public JToken RetrySettings 
         {
@@ -95,25 +99,9 @@ namespace ChargeBee.Models
             {
             }
 
-            public RetrieveRequest InvoiceId(string invoiceId) 
-            {
-                m_params.AddOpt("invoice_id", invoiceId);
-                return this;
-            }
         }
         #endregion
 
-        public enum ConditionLogicEnum
-        {
-
-            UnKnown, /*Indicates unexpected value for this enum. You can get this when there is a
-            dotnet-client version incompatibility. We suggest you to upgrade to the latest version */
-            [EnumMember(Value = "and")]
-            And,
-            [EnumMember(Value = "or")]
-            Or,
-
-        }
 
         #region Subclasses
 

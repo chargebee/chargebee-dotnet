@@ -56,9 +56,13 @@ namespace ChargeBee.Models
         {
             get { return GetValue<string>("request_uri", false); }
         }
-        public string OperationId 
+        public string ReferenceId 
         {
-            get { return GetValue<string>("operation_id", true); }
+            get { return GetValue<string>("reference_id", true); }
+        }
+        public TypeEnum DraftRequestType 
+        {
+            get { return GetEnum<TypeEnum>("type", true); }
         }
         public StatusEnum Status 
         {
@@ -72,10 +76,6 @@ namespace ChargeBee.Models
         {
             get { return (DateTime)GetDateTime("created_at", true); }
         }
-        public long? ResourceVersion 
-        {
-            get { return GetValue<long?>("resource_version", false); }
-        }
         public DateTime UpdatedAt 
         {
             get { return (DateTime)GetDateTime("updated_at", true); }
@@ -88,6 +88,10 @@ namespace ChargeBee.Models
         {
             get { return GetResourceList<DraftRequestValidation>("validations"); }
         }
+        public List<DraftRequestExecution> Executions 
+        {
+            get { return GetResourceList<DraftRequestExecution>("executions"); }
+        }
         public bool? HasComments 
         {
             get { return GetValue<bool?>("has_comments", false); }
@@ -96,14 +100,21 @@ namespace ChargeBee.Models
         {
             get { return GetValue<bool?>("has_citations", false); }
         }
-        public List<DraftRequestExecution> Executions 
-        {
-            get { return GetResourceList<DraftRequestExecution>("executions"); }
-        }
         
         #endregion
         
 
+        public enum TypeEnum
+        {
+
+            UnKnown, /*Indicates unexpected value for this enum. You can get this when there is a
+            dotnet-client version incompatibility. We suggest you to upgrade to the latest version */
+            [EnumMember(Value = "chargebee_api")]
+            ChargebeeApi,
+            [EnumMember(Value = "tool")]
+            Tool,
+
+        }
         public enum StatusEnum
         {
 
@@ -183,10 +194,6 @@ namespace ChargeBee.Models
 
             public JToken ErrorDetail {
                 get { return GetJToken("error_detail", false); }
-            }
-
-            public DateTime? RevisionVersion {
-                get { return GetDateTime("revision_version", false); }
             }
 
         }

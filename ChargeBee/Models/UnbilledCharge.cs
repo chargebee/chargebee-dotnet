@@ -426,6 +426,21 @@ namespace ChargeBee.Models
                 m_params.AddOpt("item_tiers[package_size][" + index + "]", itemTierPackageSize);
                 return this;
             }
+            public CreateRequest ItemPriceDescription(int index, string itemPriceDescription) 
+            {
+                m_params.AddOpt("item_prices[description][" + index + "]", itemPriceDescription);
+                return this;
+            }
+            public CreateRequest ItemPriceEntityDescription(int index, string itemPriceEntityDescription) 
+            {
+                m_params.AddOpt("item_prices[entity_description][" + index + "]", itemPriceEntityDescription);
+                return this;
+            }
+            public CreateRequest ChargeEntityDescription(int index, string chargeEntityDescription) 
+            {
+                m_params.AddOpt("charges[entity_description][" + index + "]", chargeEntityDescription);
+                return this;
+            }
             public CreateRequest ChargeAmount(int index, long chargeAmount) 
             {
                 m_params.AddOpt("charges[amount][" + index + "]", chargeAmount);

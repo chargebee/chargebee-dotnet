@@ -234,6 +234,10 @@ namespace ChargeBee.Models
         {
             get { return GetResourceList<CouponItemConstraintCriteria>("item_constraint_criteria"); }
         }
+        public CouponAccountingDetail AccountingDetail 
+        {
+            get { return GetSubResource<CouponAccountingDetail>("accounting_detail"); }
+        }
         public int? Redemptions 
         {
             get { return GetValue<int?>("redemptions", false); }
@@ -488,6 +492,36 @@ namespace ChargeBee.Models
                 m_params.AddOpt("status", status);
                 return this;
             }
+            public CreateForItemsRequest AccountingDetailSku(string accountingDetailSku) 
+            {
+                m_params.AddOpt("accounting_detail[sku]", accountingDetailSku);
+                return this;
+            }
+            public CreateForItemsRequest AccountingDetailAccountingCode(string accountingDetailAccountingCode) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_code]", accountingDetailAccountingCode);
+                return this;
+            }
+            public CreateForItemsRequest AccountingDetailAccountingCategory1(string accountingDetailAccountingCategory1) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_category1]", accountingDetailAccountingCategory1);
+                return this;
+            }
+            public CreateForItemsRequest AccountingDetailAccountingCategory2(string accountingDetailAccountingCategory2) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_category2]", accountingDetailAccountingCategory2);
+                return this;
+            }
+            public CreateForItemsRequest AccountingDetailAccountingCategory3(string accountingDetailAccountingCategory3) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_category3]", accountingDetailAccountingCategory3);
+                return this;
+            }
+            public CreateForItemsRequest AccountingDetailAccountingCategory4(string accountingDetailAccountingCategory4) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_category4]", accountingDetailAccountingCategory4);
+                return this;
+            }
             public CreateForItemsRequest ItemConstraintConstraint(int index, CouponItemConstraint.ConstraintEnum itemConstraintConstraint) 
             {
                 m_params.Add("item_constraints[constraint][" + index + "]", itemConstraintConstraint);
@@ -634,6 +668,36 @@ namespace ChargeBee.Models
             public UpdateForItemsRequest PeriodUnit(ChargeBee.Models.Enums.PeriodUnitEnum periodUnit) 
             {
                 m_params.AddOpt("period_unit", periodUnit);
+                return this;
+            }
+            public UpdateForItemsRequest AccountingDetailSku(string accountingDetailSku) 
+            {
+                m_params.AddOpt("accounting_detail[sku]", accountingDetailSku);
+                return this;
+            }
+            public UpdateForItemsRequest AccountingDetailAccountingCode(string accountingDetailAccountingCode) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_code]", accountingDetailAccountingCode);
+                return this;
+            }
+            public UpdateForItemsRequest AccountingDetailAccountingCategory1(string accountingDetailAccountingCategory1) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_category1]", accountingDetailAccountingCategory1);
+                return this;
+            }
+            public UpdateForItemsRequest AccountingDetailAccountingCategory2(string accountingDetailAccountingCategory2) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_category2]", accountingDetailAccountingCategory2);
+                return this;
+            }
+            public UpdateForItemsRequest AccountingDetailAccountingCategory3(string accountingDetailAccountingCategory3) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_category3]", accountingDetailAccountingCategory3);
+                return this;
+            }
+            public UpdateForItemsRequest AccountingDetailAccountingCategory4(string accountingDetailAccountingCategory4) 
+            {
+                m_params.AddOpt("accounting_detail[accounting_category4]", accountingDetailAccountingCategory4);
                 return this;
             }
             public UpdateForItemsRequest ItemConstraintConstraint(int index, CouponItemConstraint.ConstraintEnum itemConstraintConstraint) 
@@ -1059,6 +1123,34 @@ namespace ChargeBee.Models
 
             public JArray ItemPricePeriods {
                 get { return GetJArray("item_price_periods", false); }
+            }
+
+        }
+        public class CouponAccountingDetail : Resource
+        {
+
+            public string Sku {
+                get { return GetValue<string>("sku", false); }
+            }
+
+            public string AccountingCode {
+                get { return GetValue<string>("accounting_code", false); }
+            }
+
+            public string AccountingCategory1 {
+                get { return GetValue<string>("accounting_category1", false); }
+            }
+
+            public string AccountingCategory2 {
+                get { return GetValue<string>("accounting_category2", false); }
+            }
+
+            public string AccountingCategory3 {
+                get { return GetValue<string>("accounting_category3", false); }
+            }
+
+            public string AccountingCategory4 {
+                get { return GetValue<string>("accounting_category4", false); }
             }
 
         }
