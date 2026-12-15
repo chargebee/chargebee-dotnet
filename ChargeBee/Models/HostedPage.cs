@@ -222,6 +222,10 @@ namespace ChargeBee.Models
         #endregion
         
         #region Properties
+        public string BrandId 
+        {
+            get { return GetValue<string>("brand_id", false); }
+        }
         public string Id 
         {
             get { return GetValue<string>("id", false); }
@@ -278,10 +282,6 @@ namespace ChargeBee.Models
         public string BusinessEntityId 
         {
             get { return GetValue<string>("business_entity_id", false); }
-        }
-        public string BrandId 
-        {
-            get { return GetValue<string>("brand_id", false); }
         }
         public HostedPageContent Content
         {
@@ -1155,6 +1155,11 @@ namespace ChargeBee.Models
                 m_params.AddOpt("allow_offline_payment_methods", allowOfflinePaymentMethods);
                 return this;
             }
+            public CheckoutOneTimeForItemsRequest CheckoutControls(JToken checkoutControls) 
+            {
+                m_params.AddOpt("checkout_controls", checkoutControls);
+                return this;
+            }
             public CheckoutOneTimeForItemsRequest CustomerId(string customerId) 
             {
                 m_params.AddOpt("customer[id]", customerId);
@@ -1647,6 +1652,11 @@ namespace ChargeBee.Models
             public CheckoutNewForItemsRequest ShowBillingFrequencySelector(bool showBillingFrequencySelector) 
             {
                 m_params.AddOpt("show_billing_frequency_selector", showBillingFrequencySelector);
+                return this;
+            }
+            public CheckoutNewForItemsRequest CheckoutControls(JToken checkoutControls) 
+            {
+                m_params.AddOpt("checkout_controls", checkoutControls);
                 return this;
             }
             public CheckoutNewForItemsRequest AllowOfflinePaymentMethods(bool allowOfflinePaymentMethods) 
@@ -2498,6 +2508,11 @@ namespace ChargeBee.Models
             public CheckoutExistingForItemsRequest ShowBillingFrequencySelector(bool showBillingFrequencySelector) 
             {
                 m_params.AddOpt("show_billing_frequency_selector", showBillingFrequencySelector);
+                return this;
+            }
+            public CheckoutExistingForItemsRequest CheckoutControls(JToken checkoutControls) 
+            {
+                m_params.AddOpt("checkout_controls", checkoutControls);
                 return this;
             }
             public CheckoutExistingForItemsRequest AllowOfflinePaymentMethods(bool allowOfflinePaymentMethods) 

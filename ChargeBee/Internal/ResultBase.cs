@@ -467,6 +467,10 @@ namespace ChargeBee.Internal
         {
             get {  return GetResource<MeteredFeature>("metered_feature"); }
         }
+        public MeterConfiguration MeterConfiguration
+        {
+            get {  return GetResource<MeterConfiguration>("meter_configuration"); }
+        }
         public CustomDataSchema CustomDataSchema
         {
             get {  return GetResource<CustomDataSchema>("custom_data_schema"); }

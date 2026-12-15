@@ -164,6 +164,10 @@ namespace ChargeBee.Models
         {
             get { return GetMap("metadata", false); }
         }
+        public long SequenceNumber 
+        {
+            get { return GetValue<long>("sequence_number", true); }
+        }
         
         #endregion
         
@@ -194,6 +198,10 @@ namespace ChargeBee.Models
             
             public LedgerOperationListLedgerOperationsRequest SortByCreatedAt(SortOrderEnum order) {
                 m_params.AddOpt("sort_by["+order.ToString().ToLower()+"]","created_at");
+                return this;
+            }
+            public LedgerOperationListLedgerOperationsRequest SortBySequenceNumber(SortOrderEnum order) {
+                m_params.AddOpt("sort_by["+order.ToString().ToLower()+"]","sequence_number");
                 return this;
             }
         }

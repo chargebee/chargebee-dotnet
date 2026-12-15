@@ -41,6 +41,14 @@ namespace ChargeBee.Models
         }
 
         #region Methods
+        public static LedgerEntryListLedgerEntriesRequest ListLedgerEntries()
+        {
+            string url = ApiUtil.BuildUrl("ledger_entries");
+            var request = new LedgerEntryListLedgerEntriesRequest(url);
+            request.SetTelemetryResource("ledgerEntry");
+            request.SetTelemetryOperation("listLedgerEntries");
+            return request;
+        }
         #endregion
         
         #region Properties
@@ -104,9 +112,48 @@ namespace ChargeBee.Models
         {
             get { return (DateTime)GetDateTime("modified_at", true); }
         }
+        public long SequenceNumber 
+        {
+            get { return GetValue<long>("sequence_number", true); }
+        }
         
         #endregion
         
+        #region Requests
+        public class LedgerEntryListLedgerEntriesRequest : ListRequestBase<LedgerEntryListLedgerEntriesRequest> 
+        {
+            public LedgerEntryListLedgerEntriesRequest(string url) 
+                    : base(url)
+            {
+            }
+
+            public StringFilter<LedgerEntryListLedgerEntriesRequest> SubscriptionId() 
+            {
+                return new StringFilter<LedgerEntryListLedgerEntriesRequest>("subscription_id", this);        
+            }
+            public StringFilter<LedgerEntryListLedgerEntriesRequest> UnitId() 
+            {
+                return new StringFilter<LedgerEntryListLedgerEntriesRequest>("unit_id", this);        
+            }
+            public TimestampFilter<LedgerEntryListLedgerEntriesRequest> CreatedAt() 
+            {
+                return new TimestampFilter<LedgerEntryListLedgerEntriesRequest>("created_at", this);        
+            }
+            public EnumFilter<ChargeBee.Models.Enums.TypeEnum, LedgerEntryListLedgerEntriesRequest> Type() 
+            {
+                return new EnumFilter<ChargeBee.Models.Enums.TypeEnum, LedgerEntryListLedgerEntriesRequest>("type", this).SupportsMultiOperators(true);        
+            }
+            
+            public LedgerEntryListLedgerEntriesRequest SortByCreatedAt(SortOrderEnum order) {
+                m_params.AddOpt("sort_by["+order.ToString().ToLower()+"]","created_at");
+                return this;
+            }
+            public LedgerEntryListLedgerEntriesRequest SortBySequenceNumber(SortOrderEnum order) {
+                m_params.AddOpt("sort_by["+order.ToString().ToLower()+"]","sequence_number");
+                return this;
+            }
+        }
+        #endregion
 
         public enum UnitTypeEnum
         {

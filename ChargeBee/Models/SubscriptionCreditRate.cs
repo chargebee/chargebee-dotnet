@@ -84,9 +84,17 @@ namespace ChargeBee.Models
         {
             get { return GetValue<decimal?>("credit_cost", false); }
         }
+        public ChangeOptionEnum? ChangeOption 
+        {
+            get { return GetEnum<ChangeOptionEnum>("change_option", false); }
+        }
         public long? EffectiveFrom 
         {
             get { return GetValue<long?>("effective_from", false); }
+        }
+        public long? EffectiveTo 
+        {
+            get { return GetValue<long?>("effective_to", false); }
         }
         public long? Version 
         {
@@ -127,6 +135,18 @@ namespace ChargeBee.Models
         public long? CreditRateVersion 
         {
             get { return GetValue<long?>("credit_rate_version", false); }
+        }
+        public VersionStatusEnum? VersionStatus 
+        {
+            get { return GetEnum<VersionStatusEnum>("version_status", false); }
+        }
+        public SubscriptionCreditRateScheduledCreditRate ScheduledCreditRate 
+        {
+            get { return GetSubResource<SubscriptionCreditRateScheduledCreditRate>("scheduled_credit_rate"); }
+        }
+        public SubscriptionCreditRateScheduledOverride ScheduledOverride 
+        {
+            get { return GetSubResource<SubscriptionCreditRateScheduledOverride>("scheduled_override"); }
         }
         
         #endregion
@@ -189,8 +209,216 @@ namespace ChargeBee.Models
             Package,
 
         }
+        public enum ChangeOptionEnum
+        {
+
+            UnKnown, /*Indicates unexpected value for this enum. You can get this when there is a
+            dotnet-client version incompatibility. We suggest you to upgrade to the latest version */
+            [EnumMember(Value = "grandfathered")]
+            Grandfathered,
+            [EnumMember(Value = "end_of_term")]
+            EndOfTerm,
+            [EnumMember(Value = "immediately")]
+            Immediately,
+
+        }
+        public enum VersionStatusEnum
+        {
+
+            UnKnown, /*Indicates unexpected value for this enum. You can get this when there is a
+            dotnet-client version incompatibility. We suggest you to upgrade to the latest version */
+            [EnumMember(Value = "scheduled")]
+            Scheduled,
+            [EnumMember(Value = "current")]
+            Current,
+            [EnumMember(Value = "superseded")]
+            Superseded,
+
+        }
 
         #region Subclasses
+        public class SubscriptionCreditRateScheduledCreditRate : Resource
+        {
+            public enum StatusEnum
+            {
+                UnKnown, /*Indicates unexpected value for this enum. You can get this when there is a
+                dotnet-client version incompatibility. We suggest you to upgrade to the latest version */
+                [EnumMember(Value = "active")]
+                Active,
+                [EnumMember(Value = "archived")]
+                Archived,
+            }
+            public enum ConversionModelEnum
+            {
+                UnKnown, /*Indicates unexpected value for this enum. You can get this when there is a
+                dotnet-client version incompatibility. We suggest you to upgrade to the latest version */
+                [EnumMember(Value = "unit")]
+                Unit,
+                [EnumMember(Value = "package")]
+                Package,
+            }
+            public enum ChangeOptionEnum
+            {
+                UnKnown, /*Indicates unexpected value for this enum. You can get this when there is a
+                dotnet-client version incompatibility. We suggest you to upgrade to the latest version */
+                [EnumMember(Value = "grandfathered")]
+                Grandfathered,
+                [EnumMember(Value = "end_of_term")]
+                EndOfTerm,
+                [EnumMember(Value = "immediately")]
+                Immediately,
+            }
+
+            public string Id {
+                get { return GetValue<string>("id", true); }
+            }
+
+            public string MeteredFeatureId {
+                get { return GetValue<string>("metered_feature_id", true); }
+            }
+
+            public string CreditUnitId {
+                get { return GetValue<string>("credit_unit_id", true); }
+            }
+
+            public string Unit {
+                get { return GetValue<string>("unit", false); }
+            }
+
+            public StatusEnum? Status {
+                get { return GetEnum<StatusEnum>("status", false); }
+            }
+
+            public ConversionModelEnum? ConversionModel {
+                get { return GetEnum<ConversionModelEnum>("conversion_model", false); }
+            }
+
+            public decimal? PackageSize {
+                get { return GetValue<decimal?>("package_size", false); }
+            }
+
+            public decimal? CreditCost {
+                get { return GetValue<decimal?>("credit_cost", false); }
+            }
+
+            public ChangeOptionEnum? ChangeOption {
+                get { return GetEnum<ChangeOptionEnum>("change_option", false); }
+            }
+
+            public long? EffectiveFrom {
+                get { return GetValue<long?>("effective_from", false); }
+            }
+
+            public long? EffectiveTo {
+                get { return GetValue<long?>("effective_to", false); }
+            }
+
+            public long? Version {
+                get { return GetValue<long?>("version", false); }
+            }
+
+            public DateTime? UpdatedAt {
+                get { return GetDateTime("updated_at", false); }
+            }
+
+            public string Note {
+                get { return GetValue<string>("note", false); }
+            }
+
+            public string CreatedBy {
+                get { return GetValue<string>("created_by", false); }
+            }
+
+            public long? CreatedAt {
+                get { return GetValue<long?>("created_at", false); }
+            }
+
+            public string UpdatedBy {
+                get { return GetValue<string>("updated_by", false); }
+            }
+
+        }
+        public class SubscriptionCreditRateScheduledOverride : Resource
+        {
+            public enum ConversionModelEnum
+            {
+                UnKnown, /*Indicates unexpected value for this enum. You can get this when there is a
+                dotnet-client version incompatibility. We suggest you to upgrade to the latest version */
+                [EnumMember(Value = "unit")]
+                Unit,
+                [EnumMember(Value = "package")]
+                Package,
+            }
+
+            public string Id {
+                get { return GetValue<string>("id", true); }
+            }
+
+            public string MeteredFeatureId {
+                get { return GetValue<string>("metered_feature_id", true); }
+            }
+
+            public string CreditUnitId {
+                get { return GetValue<string>("credit_unit_id", true); }
+            }
+
+            public string Unit {
+                get { return GetValue<string>("unit", false); }
+            }
+
+            public ConversionModelEnum? ConversionModel {
+                get { return GetEnum<ConversionModelEnum>("conversion_model", false); }
+            }
+
+            public decimal? PackageSize {
+                get { return GetValue<decimal?>("package_size", false); }
+            }
+
+            public decimal? CreditCost {
+                get { return GetValue<decimal?>("credit_cost", false); }
+            }
+
+            public long? EffectiveFrom {
+                get { return GetValue<long?>("effective_from", false); }
+            }
+
+            public long? Version {
+                get { return GetValue<long?>("version", false); }
+            }
+
+            public DateTime? UpdatedAt {
+                get { return GetDateTime("updated_at", false); }
+            }
+
+            public string Note {
+                get { return GetValue<string>("note", false); }
+            }
+
+            public string CreatedBy {
+                get { return GetValue<string>("created_by", false); }
+            }
+
+            public long? CreatedAt {
+                get { return GetValue<long?>("created_at", false); }
+            }
+
+            public string UpdatedBy {
+                get { return GetValue<string>("updated_by", false); }
+            }
+
+            public bool? Deleted {
+                get { return GetValue<bool?>("deleted", false); }
+            }
+
+            public string SubscriptionId {
+                get { return GetValue<string>("subscription_id", true); }
+            }
+
+            public long? CreditRateVersion {
+                get { return GetValue<long?>("credit_rate_version", false); }
+            }
+
+        }
 
         #endregion
     }
