@@ -92,6 +92,18 @@ namespace ChargeBee.Models
         {
             get { return (DateTime)GetDateTime("modified_at", true); }
         }
+        public string QuoteId 
+        {
+            get { return GetValue<string>("quote_id", true); }
+        }
+        public int QuoteVersion 
+        {
+            get { return GetValue<int>("quote_version", true); }
+        }
+        public string CustomerId 
+        {
+            get { return GetValue<string>("customer_id", true); }
+        }
         
         #endregion
         

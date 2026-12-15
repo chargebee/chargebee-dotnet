@@ -25,5 +25,38 @@ namespace ChargeBee.Models.Enums
         [EnumMember(Value = "trial_end_actions")]
          TrialEndActions,
 
+        [EnumMember(Value = "flexible_monthly_recurring_revenue")]
+         FlexibleMonthlyRecurringRevenue,
+
+        [EnumMember(Value = "pause_subscription")]
+         PauseSubscription,
+
+        [EnumMember(Value = "sub_cancelation")]
+         SubCancelation,
+
+        [EnumMember(Value = "gift_subscription")]
+         GiftSubscription,
+
+        [EnumMember(Value = "account_hierarchy")]
+         AccountHierarchy,
+
+        [EnumMember(Value = "billing_coupon_preferences")]
+         BillingCouponPreferences,
+
+        [EnumMember(Value = "price_override")]
+         PriceOverride,
+
+        [EnumMember(Value = "contract_terms")]
+         ContractTerms,
+
+        [EnumMember(Value = "consolidated_invoicing")]
+         ConsolidatedInvoicing,
+
+        [EnumMember(Value = "advanced_invoices")]
+         AdvancedInvoices,
+
+        [EnumMember(Value = "auto_adjust_low_amount_due_invoices")]
+         AutoAdjustLowAmountDueInvoices,
+
     }
 }

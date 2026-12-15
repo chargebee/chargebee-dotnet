@@ -352,6 +352,21 @@ namespace ChargeBee.Models.Enums
         [EnumMember(Value = "quote_deleted")]
          QuoteDeleted,
 
+        [EnumMember(Value = "quote_signature_created")]
+         QuoteSignatureCreated,
+
+        [EnumMember(Value = "quote_signature_updated")]
+         QuoteSignatureUpdated,
+
+        [EnumMember(Value = "quote_signature_signed")]
+         QuoteSignatureSigned,
+
+        [EnumMember(Value = "quote_signature_declined")]
+         QuoteSignatureDeclined,
+
+        [EnumMember(Value = "quote_signature_cancelled")]
+         QuoteSignatureCancelled,
+
         [EnumMember(Value = "tax_withheld_recorded")]
          TaxWithheldRecorded,
 

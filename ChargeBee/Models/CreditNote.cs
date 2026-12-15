@@ -173,6 +173,10 @@ namespace ChargeBee.Models
         #endregion
         
         #region Properties
+        public string BrandId 
+        {
+            get { return GetValue<string>("brand_id", false); }
+        }
         public string Id 
         {
             get { return GetValue<string>("id", true); }
@@ -356,10 +360,6 @@ namespace ChargeBee.Models
         public string BusinessEntityId 
         {
             get { return GetValue<string>("business_entity_id", false); }
-        }
-        public string BrandId 
-        {
-            get { return GetValue<string>("brand_id", false); }
         }
         public CreditNoteShippingAddress ShippingAddress 
         {
